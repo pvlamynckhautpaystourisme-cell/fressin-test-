@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Château de Fressin — L'aventure des petits chevaliers</title>
+  <meta name="description" content="Application ludo-éducative pour enfants : découvre les vestiges du château de Fressin (62140) avec Dame Brunehilde la chouette." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏰</text></svg>" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="btn-home" class="btn-home" aria-label="Retour à l'accueil">🏰</button>
+      <h1 class="topbar-title">Le Château de Fressin</h1>
+      <div id="stars-counter" class="stars-counter" title="Tes étoiles">⭐ <span id="stars-count">0</span></div>
+    </header>
+
+    <main id="screen-home" class="screen active">
+      <section class="hero">
+        <div class="mascot" id="mascot">
+          <svg viewBox="0 0 120 120" width="130" height="130" role="img" aria-label="Brunehilde la chouette">
+            <ellipse cx="60" cy="68" rx="42" ry="46" fill="#8a5a2b"/>
+            <ellipse cx="60" cy="72" rx="33" ry="38" fill="#c98d4f"/>
+            <circle cx="46" cy="46" r="16" fill="#fff"/>
+            <circle cx="74" cy="46" r="16" fill="#fff"/>
+            <circle cx="47" cy="47" r="7" fill="#2c1e12"/>
+            <circle cx="73" cy="47" r="7" fill="#2c1e12"/>
+            <circle cx="49" cy="45" r="2.5" fill="#fff"/>
+            <circle cx="75" cy="45" r="2.5" fill="#fff"/>
+            <path d="M60 54 L66 62 L60 70 L54 62 Z" fill="#f2a93b"/>
+            <path d="M30 30 Q40 18 52 28" stroke="#5c3a17" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M90 30 Q80 18 68 28" stroke="#5c3a17" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <p class="mascot-bubble" id="home-bubble">Bouh-hou&nbsp;! Je suis <strong>Dame Brunehilde</strong>, la chouette du château. Suis-moi, je vais te raconter les secrets de Fressin&nbsp;! 🏰✨</p>
+        </div>
+        <p class="tagline">Vestiges du château fort des Sires de Créquy · Fressin (62140) · Vallée de la Planquette</p>
+      </section>
+
+      <nav class="menu">
+        <button class="menu-card explore" data-nav="explore">
+          <span class="menu-emoji">🗺️</span>
+          <span class="menu-title">Explore le château</span>
+          <span class="menu-sub">Touche les pierres qui parlent&nbsp;!</span>
+          <span class="menu-progress"><span id="progress-explore">0/8</span></span>
+        </button>
+        <button class="menu-card quiz" data-nav="quiz">
+          <span class="menu-emoji">🎯</span>
+          <span class="menu-title">Quiz du petit chevalier</span>
+          <span class="menu-sub">Deviens Chevalier de Fressin</span>
+          <span class="menu-progress"><span id="progress-quiz">—</span></span>
+        </button>
+        <button class="menu-card words" data-nav="words">
+          <span class="menu-emoji">📖</span>
+          <span class="menu-title">Les mots du château</span>
+          <span class="menu-sub">Donjon&nbsp;? Courtine&nbsp;? Un doit&nbsp;?</span>
+          <span class="menu-progress">8 mots rigolos</span>
+        </button>
+        <button class="menu-card story" data-nav="story">
+          <span class="menu-emoji">📜</span>
+          <span class="menu-title">L'histoire en images</span>
+          <span class="menu-sub">De 1450 à aujourd'hui</span>
+          <span class="menu-progress">Frise des temps</span>
+        </button>
+      </nav>
+    </main>
+
+    <main id="screen-explore" class="screen">
+      <h2 class="screen-title">🗺️ Explore les vestiges</h2>
+      <p class="hint">Touche chaque élément du château pour le découvrir. Trouve-les tous pour gagner tes étoiles&nbsp;!</p>
+      <div class="explore-wrap">
+        <svg id="castle-map" viewBox="0 0 800 520" role="img" aria-label="Plan du château de Fressin">
+          <defs>
+            <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a8d178"/>
+              <stop offset="100%" stop-color="#7fb95a"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="520" fill="url(#grass)"/>
+          <path d="M0 500 Q200 470 400 500 T800 495 L800 520 L0 520 Z" fill="#6aa4d8"/>
+          <text x="400" y="514" text-anchor="middle" font-size="14" fill="#eaf4ff">Ruisseau de la Planquette</text>
+          <g id="hotspot-douves" class="hotspot" data-spot="douves" tabindex="0">
+            <ellipse cx="400" cy="180" rx="290" ry="130" fill="none" stroke="#5f8fc9" stroke-width="16" opacity="0.85"/>
+          </g>
+          <g id="hotspot-curtain" class="hotspot" data-spot="courtines" tabindex="0">
+            <rect x="180" y="120" width="440" height="200" rx="20" fill="none" stroke="#b7a98c" stroke-width="18"/>
+          </g>
+          <g id="towers">
+            <g id="hotspot-tower1" class="hotspot" data-spot="tours" tabindex="0">
+              <circle cx="180" cy="140" r="26" fill="#cfc2a4" stroke="#9c8f72" stroke-width="3"/>
+            </g>
+            <g id="hotspot-tower2" class="hotspot" data-spot="tours" tabindex="0">
+              <circle cx="620" cy="140" r="26" fill="#cfc2a4" stroke="#9c8f72" stroke-width="3"/>
+            </g>
+            <g id="hotspot-tower3" class="hotspot" data-spot="tours" tabindex="0">
+              <circle cx="180" cy="300" r="26" fill="#cfc2a4" stroke="#9c8f72" stroke-width="3"/>
+            </g>
+            <g id="hotspot-tower4" class="hotspot" data-spot="tours" tabindex="0">
+              <circle cx="620" cy="300" r="26" fill="#cfc2a4" stroke="#9c8f72" stroke-width="3"/>
+            </g>
+            <g id="hotspot-tower5" class="hotspot" data-spot="tours" tabindex="0">
+              <circle cx="300" cy="110" r="20" fill="#cfc2a4" stroke="#9c8f72" stroke-width="3"/>
+            </g>
+            <g id="hotspot-tower6" class="hotspot" data-spot="tours" tabindex="0">
+              <circle cx="500" cy="110" r="20" fill="#cfc2a4" stroke="#9c8f72" stroke-width="3"/>
+            </g>
+          </g>
+          <g id="hotspot-donjon" class="hotspot" data-spot="donjon" tabindex="0">
+            <rect x="355" y="150" width="90" height="130" rx="8" fill="#d9cbaa" stroke="#9c8f72" stroke-width="4"/>
+            <path d="M355 150 L400 110 L445 150 Z" fill="#a3552e"/>
+            <rect x="385" y="210" width="30" height="45" rx="14" fill="#6b4a2a"/>
+            <circle cx="375" cy="175" r="7" fill="#5b4a2f"/>
+            <circle cx="425" cy="175" r="7" fill="#5b4a2f"/>
+          </g>
+          <g id="hotspot-courtyard" class="hotspot" data-spot="cour" tabindex="0">
+            <rect x="255" y="195" width="290" height="100" rx="12" fill="#e6dcc0" opacity="0.85"/>
+            <text x="400" y="252" text-anchor="middle" font-size="18" fill="#7a6a45">Cour d'honneur</text>
+          </g>
+          <g id="hotspot-barbacane" class="hotspot" data-spot="barbacane" tabindex="0">
+            <rect x="340" y="360" width="120" height="34" rx="14" fill="#b7a98c" stroke="#9c8f72" stroke-width="3"/>
+          </g>
+          <g id="hotspot-gardens" class="hotspot" data-spot="jardins" tabindex="0">
+            <rect x="120" y="390" width="150" height="70" rx="10" fill="#4f9b52"/>
+            <rect x="140" y="405" width="45" height="40" fill="#c8e6a0"/>
+            <rect x="205" y="405" width="45" height="40" fill="#c8e6a0"/>
+          </g>
+          <g id="hotspot-underground" class="hotspot" data-spot="souterrains" tabindex="0">
+            <path d="M560 400 Q600 440 640 400" stroke="#8b7355" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <ellipse cx="600" cy="400" rx="30" ry="16" fill="#5a4632"/>
+          </g>
+          <text x="400" y="90" text-anchor="middle" font-size="20" fill="#3d5a2a" font-weight="bold">🏰 Le château de Fressin vers 1500</text>
+        </svg>
+      </div>
+      <div id="spot-progress" class="spot-progress"></div>
+    </main>
+
+    <main id="screen-quiz" class="screen">
+      <h2 class="screen-title">🎯 Quiz du petit chevalier</h2>
+      <div id="quiz-box" class="quiz-box"></div>
+    </main>
+
+    <main id="screen-words" class="screen">
+      <h2 class="screen-title">📖 Les mots du château</h2>
+      <p class="hint">Touche une carte pour découvrir le mot&nbsp;!</p>
+      <div id="words-grid" class="words-grid"></div>
+    </main>
+
+    <main id="screen-story" class="screen">
+      <h2 class="screen-title">📜 L'histoire du château en images</h2>
+      <div id="timeline" class="timeline"></div>
+    </main>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-card">
+        <button id="modal-close" class="modal-close" aria-label="Fermer">✖</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="confetti-layer"></div>
+  </div>
+
+  <footer class="footer">
+    <p>Application ludo-éducative · Vestiges du château de Fressin, 9 rue de Lombardie, 62140 Fressin · Monument historique depuis 1996 🏰</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
